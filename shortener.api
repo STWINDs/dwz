@@ -1,0 +1,26 @@
+syntax = "v1"
+
+type ConvertRequest {
+	LongURL string `json:"long_url" validate:"required"`
+}
+
+type ConvertResponse {
+	ShortURL string `json:"short_url"`
+}
+
+type ShowRequest {
+	ShortURL string `path:"short_url" validate:"required"`
+}
+
+type ShowResponse {
+	LongURL string `json:"long_url"`
+}
+
+service shortener-api {
+	@handler ConvertHandler
+	post /convert (ConvertRequest) returns (ConvertResponse)
+
+	@handler ShowHandler
+	get /:shortURL (ShowRequest) returns (ShowResponse)
+}
+
